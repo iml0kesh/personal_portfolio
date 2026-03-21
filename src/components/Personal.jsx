@@ -4,11 +4,11 @@ import { Media } from "./Media";
 export const Personal = () => {
   return (
     <>
-      <div class="professional-content">
-        <div class="section">
-          <div class="professional-abtme-container">
-            <h2 class="sub-heading">Life | Moments | Memories</h2>
-            <p class="professional-aboutme">
+      <div className="professional-content">
+        <div className="section">
+          <div className="professional-abtme-container">
+            <h2 className="sub-heading">Life | Moments | Memories</h2>
+            <p className="professional-aboutme">
               When I’m not working, you’ll find me watching films, editing
               videos, taking photos, or exploring new tech. I enjoy
               cinematography, creative projects, and traveling to new places

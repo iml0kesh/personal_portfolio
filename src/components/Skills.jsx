@@ -4,9 +4,9 @@ export const Skills = () => {
   return (
     <>
       <div className="section">
-        <div class="skills-container">
-          <h1 class="section-heading">Tech Stack</h1>
-          <div class="sub-sec">
+        <div className="skills-container">
+          <h1 className="section-heading">Tech Stack</h1>
+          <div className="sub-sec">
             <h1>Languages and Databases</h1>
             <ul>
               <li>
@@ -23,7 +23,7 @@ export const Skills = () => {
               </li>
             </ul>
           </div>
-          <div class="sub-sec">
+          <div className="sub-sec">
             <h1>Frameworks</h1>
             <ul>
               <li>
@@ -36,7 +36,7 @@ export const Skills = () => {
               </li>
             </ul>
           </div>
-          <div class="sub-sec">
+          <div className="sub-sec">
             <h1>Tools</h1>
             <ul>
               <li>
@@ -50,7 +50,7 @@ export const Skills = () => {
               </li>
             </ul>
           </div>
-          <div class="sub-sec">
+          <div className="sub-sec">
             <h1>Cloud</h1>
             <ul>
               <li>

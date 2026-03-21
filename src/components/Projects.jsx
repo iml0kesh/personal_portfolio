@@ -18,13 +18,6 @@ const projects = [
     year: "2023",
   },
   {
-    title: "",
-    img: "",
-    description: "",
-    github: "",
-    year: "",
-  },
-  {
     title: "Valentine Invite",
     img: "images/Projects/valentineInvite.png",
     description:
@@ -52,15 +45,15 @@ export const Projects = () => {
 
   return (
     <>
-      <div class="section">
-        <div class="pro-container">
-          <h2 class="section-heading">Projects</h2>
-          {visibleProjects.map((project) => (
-            <div class="box-card">
-              <img src={project.img} alt="" />
-              <p class="pro-title">{project.title}</p>
-              <p class="pro-info">{project.description}</p>
-              <div class="pro-footer">
+      <div className="section">
+        <div className="pro-container">
+          <h2 className="section-heading">Projects</h2>
+          {visibleProjects.map((project, idx) => (
+            <div key={idx} className="box-card">
+              <img src={project.img} alt={project.title} />
+              <p className="pro-title">{project.title}</p>
+              <p className="pro-info">{project.description}</p>
+              <div className="pro-footer">
                 <a href={project.github}>Github</a>
                 <p>{project.year}</p>
               </div>

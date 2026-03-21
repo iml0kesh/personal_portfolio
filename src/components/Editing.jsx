@@ -1,17 +1,11 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import "./Editing.css";
 
 export const Editing = () => {
-  const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState(0);
   const [photoCurrent, setPhotoCurrent] = useState(0);
 
-  const videos = [
-    "GSyi7ze4EW0?si=-2MmdACJeIk6Qz4Y",
-    "GSyi7ze4EW0?si=-2MmdACJeIk6Qz4Y",
-    "GSyi7ze4EW0?si=-2MmdACJeIk6Qz4Y",
-  ];
+  const videos = ["GSyi7ze4EW0?si=-2MmdACJeIk6Qz4Y"];
 
   const photos = [
     "images/EditingPhotos/e0.jpg",
@@ -20,75 +14,44 @@ export const Editing = () => {
     "images/EditingPhotos/e3.jpg",
   ];
 
-  const changeVideo = (newIndex) => {
-    setDirection(newIndex > current ? 1 : -1);
-    setCurrent(newIndex);
+  const totalPhotos = photos.length + 1; // +1 for Instagram card
+
+  const nextPhoto = () => {
+    setPhotoCurrent((prev) => (prev + 1) % totalPhotos);
   };
 
-  const totalSlides = photos.length + 1;
+  const prevPhoto = () => {
+    setPhotoCurrent((prev) => (prev - 1 + totalPhotos) % totalPhotos);
+  };
+
+  const goToPhoto = (index) => {
+    setPhotoCurrent(index);
+  };
 
   return (
     <section className="editing-playground">
-
       <div className="section-title">
         <h2>Video EDITS</h2>
       </div>
 
       <div className="video-viewport">
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.div
-            key={current}
-            custom={direction}
-            variants={{
-              enter: (d) => ({
-                clipPath: d > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
-                scale: 1.2,
-              }),
-              center: {
-                clipPath: "inset(0 0 0 0%)",
-                scale: 1,
-                transition: { duration: 0.8, ease: [0.77, 0, 0.175, 1] },
-              },
-              exit: (d) => ({
-                clipPath: d < 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
-                scale: 0.9,
-              }),
-            }}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            className="video-layer"
-          >
-            <iframe
-              src={`https://www.youtube.com/embed/${videos[current]}?autoplay=1&mute=1`}
-              title="Video"
-              allowFullScreen
-            />
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          className="video-layer"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.77, 0, 0.175, 1] }}
+        >
+          <iframe
+            src={`https://www.youtube.com/embed/${videos[0]}?autoplay=1&mute=1`}
+            title="Video Edit"
+            allowFullScreen
+          />
+          <div className="video-overlay">
+            <p>Visit my YouTube or Instagram for more video edits!</p>
+          </div>
+        </motion.div>
       </div>
 
-      <div className="controls-bar">
-        <button
-          onClick={() => changeVideo(current - 1)}
-          disabled={current === 0}
-          className="nav-btn"
-        >
-          PREV
-        </button>
-        <div className="counter">
-          {current + 1} / {videos.length}
-        </div>
-        <button
-          onClick={() => changeVideo(current + 1)}
-          disabled={current === videos.length - 1}
-          className="nav-btn"
-        >
-          NEXT
-        </button>
-      </div>
-
-      
       <div className="section-title" style={{ marginTop: "4rem" }}>
         <h2>Clicks</h2>
       </div>
@@ -99,14 +62,12 @@ export const Editing = () => {
           animate={{ x: `-${photoCurrent * 100}%` }}
           transition={{ duration: 0.8, ease: [0.77, 0, 0.175, 1] }}
         >
-         
           {photos.map((src, index) => (
             <div key={index} className="photo-slide">
-              <img src={src} alt={`Edit ${index}`} />
+              <img src={src} alt={`Edit ${index + 1}`} />
             </div>
           ))}
 
-          
           <div className="photo-slide instagram-card">
             <div className="insta-content">
               <div className="insta-icon">📸</div>
@@ -125,34 +86,21 @@ export const Editing = () => {
         </motion.div>
 
         <div className="photo-nav">
-          <button
-            onClick={() => setPhotoCurrent((p) => Math.max(0, p - 1))}
-            className="round-btn"
-            style={{ visibility: photoCurrent === 0 ? "hidden" : "visible" }}
-          >
+          <button onClick={prevPhoto} className="round-btn">
             ←
           </button>
-          <button
-            onClick={() =>
-              setPhotoCurrent((p) => Math.min(totalSlides - 1, p + 1))
-            }
-            className="round-btn"
-            style={{
-              visibility:
-                photoCurrent === totalSlides - 1 ? "hidden" : "visible",
-            }}
-          >
+          <button onClick={nextPhoto} className="round-btn">
             →
           </button>
         </div>
       </div>
 
       <div className="dots-container">
-        {[...Array(totalSlides)].map((_, i) => (
+        {[...Array(totalPhotos)].map((_, i) => (
           <div
             key={i}
             className={`dot ${i === photoCurrent ? "active" : ""}`}
-            onClick={() => setPhotoCurrent(i)}
+            onClick={() => goToPhoto(i)}
           />
         ))}
       </div>

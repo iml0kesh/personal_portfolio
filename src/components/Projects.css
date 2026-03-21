@@ -7,16 +7,14 @@
   box-sizing: border-box;
 }
 
-
 .box-card {
   background-color: #1a1b1b;
   border-radius: 10px;
   padding: 16px;
-  flex: 1 1 300px;   /* flexible card */
+  flex: 1 1 300px; /* flexible card */
   max-width: 100%;
   box-sizing: border-box;
 }
-
 
 .pro-title {
   /* border: 1px solid red; */
@@ -59,11 +57,33 @@
   border-radius: 10px;
 }
 
-
 /* Slider */
 
 .slider {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
 
+.slider button {
+  background-color: #ffbd39;
+  color: #1a1b1b;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.slider button:hover:not(:disabled) {
+  background-color: #e6a832;
+}
+
+.slider button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
 }
 
 @media (max-width: 600px) {

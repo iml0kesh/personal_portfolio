@@ -5,15 +5,15 @@ import { ToggleChoice } from "./ToggleChoice";
 export const Homepage = () => {
   return (
     <>
-      <div class="personalPort" id="container">
-        <div class="Section01">
-          <div class="right">
-            <img src="./images/IMG_6543.JPG" alt="" class="img" />
+      <div className="personalPort" id="container">
+        <div className="Section01">
+          <div className="right">
+            <img src="./images/IMG_6543.JPG" alt="" className="img" />
           </div>
-          <div class="left">
+          <div className="left">
             <h1>Hello World</h1>
-            <h2 class="name">I'm Lokesh Matta</h2>
-            <div class="info">
+            <h2 className="name">I'm Lokesh Matta</h2>
+            <div className="info">
               <div className="socials-nav">
                 <a
                   href="https://github.com/iml0kesh"
@@ -53,8 +53,8 @@ export const Homepage = () => {
                 </a>
               </div>
 
-              {/* <p class="v-count">
-                Visitor Count : &nbsp;<span class="v-num">69</span>
+              {/* <p className="v-count">
+                Visitor Count : &nbsp;<span className="v-num">69</span>
               </p> */}
             </div>
           </div>
