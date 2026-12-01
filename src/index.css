@@ -122,6 +122,7 @@ body {
 .page-shell {
   position: relative;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* Subtle Tech / OOO Doodle Background with Outer Edge Glow */
@@ -330,7 +331,7 @@ button:focus-visible {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: 2.35rem;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.025em;
@@ -339,14 +340,14 @@ button:focus-visible {
 }
 
 .hero-subtitle {
-  font-size: 1rem;
+  font-size: clamp(0.92rem, 2vw, 1rem);
   color: var(--text-secondary);
   font-weight: 400;
 }
 
 .hero-bio {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
   line-height: 1.75;
   color: var(--text-primary);
   margin-bottom: 26px;
@@ -389,9 +390,15 @@ button:focus-visible {
 /* Clean Editorial Mode Switcher */
 .tab-bar {
   display: flex;
-  gap: 32px;
+  gap: 28px;
   border-bottom: 1px solid var(--border-color);
   margin-top: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
@@ -407,6 +414,8 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.18s ease;
 }
 
@@ -551,8 +560,9 @@ button:focus-visible {
 .project-title-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 
 .project-title {
@@ -598,7 +608,7 @@ button:focus-visible {
 /* Certifications Grid with Credly Badges */
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
 }
 
@@ -828,20 +838,65 @@ button:focus-visible {
   gap: 12px;
 }
 
+@media (hover: none) {
+  .photo-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 640px) {
+  .nav-inner {
+    padding: 12px 18px;
+  }
+  .nav-actions {
+    gap: 14px;
+  }
+  .container {
+    padding: 0 18px;
+  }
   .hero {
-    padding: 48px 0 36px;
+    padding: 44px 0 34px;
   }
   .hero-top {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
   }
-  .hero-title {
-    font-size: 1.9rem;
+  .editorial-section {
+    padding: 36px 0;
   }
-  .cert-grid,
+  .tab-bar {
+    gap: 20px;
+  }
   .photo-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .nav-link,
+  .nav-mode-tag,
+  .tab-badge {
+    display: none;
+  }
+  .avatar {
+    width: 72px;
+    height: 72px;
+  }
+  .social-row {
+    gap: 10px;
+  }
+  .social-pill {
+    font-size: 0.84rem;
+    padding: 6px 12px;
+  }
+  .ooo-banner {
+    padding: 18px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }

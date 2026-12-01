@@ -3,7 +3,7 @@ export const PROFILE = {
   handle: "iaml0kesh",
   email: "iamlokeshofficial@gmail.com",
   tagline: "Cyber Security Analyst (L1) · HashiCorp Vault & Cloud Security",
-  bio: "Cyber Security Analyst (L1) working hands-on with HashiCorp Vault administration, access policies, and enterprise secrets management. Outside of work, I build lightweight Python and Android tools, explore security labs, and shoot & edit visuals.",
+  bio: "Cyber Security Analyst (L1) working with HashiCorp Vault, access policies, and secrets management. Outside of work, I build small Python and Android tools, try out security labs, and shoot and edit photos and videos.",
   avatar: "images/IMG_6543.JPG",
   resumeUrl: "Lokesh_Matta_Resume.pdf",
   socials: [
@@ -17,10 +17,10 @@ export const EXPERIENCE = [
   {
     role: "Cyber Security Analyst (L1)",
     company: "Wipro",
-    period: "2024 — Present",
+    period: "2024 - Present",
     highlights: [
-      "Manage HashiCorp Vault clusters, configuring authentication methods, secret engines, and least-privilege HCL policies.",
-      "Support day-to-day secrets lifecycle operations, access provisioning, and security audits across enterprise environments.",
+      "Manage HashiCorp Vault clusters, auth methods, secret engines, and HCL access policies.",
+      "Handle daily secrets management, access provisioning, and security audit checks.",
     ],
   },
 ];
@@ -29,7 +29,7 @@ export const EDUCATION = [
   {
     degree: "B.Tech in Computer Science & Engineering",
     institution: "Koneru Lakshmaiah Education Foundation",
-    period: "2020 — 2024",
+    period: "2020 - 2024",
     detail: "8.94 CGPA",
   },
 ];
@@ -42,7 +42,7 @@ export const CERTIFICATIONS = [
     url: "https://www.credly.com/badges/4f9e5e25-ed40-479b-971c-a4008abc0d43/public_url",
   },
   {
-    title: "AWS Certified Solutions Architect – Associate",
+    title: "AWS Certified Solutions Architect - Associate",
     issuer: "Amazon Web Services · Credly Verified · 2022",
     badge: "images/badges/aws-saa.png",
     url: "https://www.credly.com/badges/473001dc-ab33-45db-9264-025352d0687e/public_url",
@@ -65,15 +65,15 @@ export const PROJECTS = [
   {
     title: "HashiCorp Vault Onboarding Assistant",
     description:
-      "Conversational RAG assistant backed by a vector database and local LLMs to help engineers navigate Vault HCL policies, auth methods, and secret engines.",
+      "RAG assistant built with a vector database and local LLMs to help engineers look up Vault policies, auth methods, and secret engines.",
     tags: ["Python", "HashiCorp Vault", "RAG", "Local LLM"],
     github: "https://github.com/iml0kesh/vault-ai-assistant",
     live: "",
   },
   {
-    title: "Vault From Zero — Engineering Lab",
+    title: "Vault From Zero",
     description:
-      "Structured HashiCorp Vault engineering playbook and reproducible lab environment covering core concepts, auth methods, secrets engines, and policy design.",
+      "Hands-on HashiCorp Vault notes and lab setups covering core concepts, auth methods, secret engines, and policy writing.",
     tags: ["HashiCorp Vault", "HCL", "Auth Methods", "Labs"],
     github: "https://github.com/iml0kesh/vault-from-zero",
     live: "",
@@ -81,8 +81,8 @@ export const PROJECTS = [
   {
     title: "SMS Expense Tracker (Android)",
     description:
-      "Native Java Android app that parses transactional bank SMS alerts locally on-device to track and categorize spending completely offline.",
-    tags: ["Java", "Android Studio", "Privacy-First"],
+      "Android app built in Java that reads bank transaction SMS messages locally on the phone to track and categorize expenses offline.",
+    tags: ["Java", "Android Studio", "Offline"],
     github: "https://github.com/iml0kesh/SMSExpenseTracker",
     live: "",
   },
@@ -119,7 +119,7 @@ export const SKILLS = [
 export const PERSONAL = {
   heading: "Out of Office",
   intro:
-    "Away from the terminal—capturing frames, color grading, and cutting short reels.",
+    "Outside of work, I enjoy photography, color grading, and video editing.",
   videos: ["GSyi7ze4EW0"],
   photos: [
     {
