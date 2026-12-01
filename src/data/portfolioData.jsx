@@ -3,7 +3,7 @@ export const PROFILE = {
   handle: "iaml0kesh",
   email: "iamlokeshofficial@gmail.com",
   tagline: "Cyber Security Analyst (L1) · HashiCorp Vault & Cloud Security",
-  bio: "Cyber Security Analyst (L1) working with HashiCorp Vault, access policies, and secrets management. Outside of work, I build small Python and Android tools, try out security labs, and shoot and edit photos and videos.",
+  bio: "Cyber Security Analyst (L1) working with HashiCorp Vault, access policies, and secrets management. Outside of work, I build small Python and Android tools, run local LLMs, and spend time on cinematography, photography, and editing.",
   avatar: "images/IMG_6543.JPG",
   resumeUrl: "Lokesh_Matta_Resume.pdf",
   socials: [
@@ -101,8 +101,15 @@ export const SKILLS = [
     ],
   },
   {
-    category: "Cloud, DevOps & Systems",
-    items: ["AWS (EC2, S3, IAM)", "Linux / Kali", "Docker", "Git"],
+    category: "Cloud, Systems & Virtualization",
+    items: [
+      "AWS (EC2, S3, IAM)",
+      "Linux / Kali",
+      "Docker",
+      "VMware",
+      "VirtualBox",
+      "Git",
+    ],
   },
   {
     category: "Development",
@@ -114,12 +121,22 @@ export const SKILLS = [
       "Bash",
     ],
   },
+  {
+    category: "Tools & Local AI",
+    items: [
+      "VS Code",
+      "IntelliJ IDEA",
+      "Postman",
+      "Ollama",
+      "LM Studio",
+    ],
+  },
 ];
 
 export const PERSONAL = {
   heading: "Out of Office",
   intro:
-    "Outside of work, I enjoy photography, color grading, and video editing.",
+    "Outside of work, I love cinematography, still photography, color grading, and video editing.",
   videos: ["GSyi7ze4EW0"],
   photos: [
     {
@@ -144,9 +161,12 @@ export const PERSONAL = {
     },
   ],
   interests: [
+    "Cinematography",
+    "Video Editing",
     "Color Grading",
     "Still Photography",
-    "Video Editing",
-    "Local LLMs",
+    "DaVinci Resolve",
+    "Adobe Lightroom",
+    "Adobe Photoshop",
   ],
 };
